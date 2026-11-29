@@ -1,16 +1,24 @@
-# React + Vite
+# Skypro.Wallet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Проект для отслеживания личных расходов. 
+Командная разработка в рамках обучения Skypro (Спринт 1: Базовая верстка).
 
-Currently, two official plugins are available:
+## Стек технологий
+- React (сборщик Vite)
+- React Router DOM (навигация)
+- Axios (запросы к API)
+- SCSS Modules (стилизация)
+- ESLint + Prettier (качество и стиль кода)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Как запустить проект локально
+1. Клонируйте репозиторий: `git clone https://github.com/safarj83/Skypro-Wallet.git`
+2. Перейдите в папку проекта: `cd skypro-wallet`
+3. Установите зависимости: `npm install`
+4. Запустите сервер разработки: `npm run dev`
+5. Откройте в браузере: `http://localhost:5173`
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Команда и роли (виртуальное распределение)
+- **Участник I (Архитектор):** Инициализация, роутинг, линтеры, подключение библиотек.
+- **Участник II (Верстальщик 1):** Верстка страниц регистрации и авторизации, таблица на главной.
+- **Участник III (Верстальщик 2):** Верстка формы «Новый расход», единый Header.
+- **Участник IV (Верстальщик 3):** Верстка календаря и диаграммы на странице Анализов.
