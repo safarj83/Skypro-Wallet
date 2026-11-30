@@ -1,0 +1,71 @@
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: #8c8c8c;
+  }
+
+  &:focus {
+    border-color: #7b61ff;
+  }
+
+  &:not(:placeholder-shown) {
+    background-color: #F0EDFF;
+    border-color: #7b61ff;
+    color: #000000;
+  }
+
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus,
+  &:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 100px #F0EDFF inset !important;
+    -webkit-text-fill-color: #000000 !important;
+    border-color: #7b61ff !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  &.error {
+    border-color: #ff4d4f;
+    background-color: #fff1f0;
+    
+    &:focus {
+      border-color: #ff4d4f;
+    }
+
+    &:not(:placeholder-shown) {
+      border-color: #ff4d4f;
+      background-color: #fff1f0;
+      color: #000000;
+    }
+
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 100px #fff1f0 inset !important;
+      -webkit-text-fill-color: #000000 !important;
+      border-color: #ff4d4f !important;
+    }
+  }
+}
+
+.errorText {
+  color: #ff4d4f;
+  font-size: 12px;
+  margin-top: 2px;
+}
