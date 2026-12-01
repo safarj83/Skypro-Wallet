@@ -2,14 +2,38 @@
   background: #ffffff;
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.05);
-  overflow-x: auto;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 650px;
+  box-sizing: border-box;
 }
 
 .title {
   font-size: 20px;
   font-weight: 700;
   margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.tableScrollArea {
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-grow: 1;
+  margin-right: -16px;
+  padding-right: 16px;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #e5e5e5;
+    border-radius: 4px;
+  }
 }
 
 .table {
@@ -19,21 +43,25 @@
 }
 
 .th {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
   color: #8c8c8c;
   font-weight: 500;
   font-size: 14px;
-  padding-bottom: 16px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #e5e5e5;
+  z-index: 10;
 }
 
 .td {
   padding: 16px 0;
   border-bottom: 1px solid #f0f0f0;
   font-size: 15px;
-  color: #000;
+  color: #000000;
 }
 
-.category {
+.grayText {
   color: #8c8c8c;
 }
 
@@ -42,6 +70,13 @@
   border: none;
   cursor: pointer;
   color: #8c8c8c;
-  font-size: 18px;
-  &:hover { color: #ff4d4f; }
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #ff4d4f;
+  }
 }

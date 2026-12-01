@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { Input } from '../components/Input/Input';
 import styles from './LoginPage.module.scss';
@@ -8,17 +8,18 @@ export const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
+    
     if (!email || !password || !email.includes('@')) {
       setError('Упс! Введенные вами данные некорректны. Введите данные корректно и повторите попытку.');
       return;
     }
 
     setError('');
-    console.log('Успешный вход:', email, password);
+    navigate('/expenses');
   };
 
   return (
@@ -27,6 +28,7 @@ export const LoginPage = () => {
         <h1 className={styles.title}>Вход</h1>
 
         <Input
+          id="email"
           type="email"
           name="email"
           autoComplete="email"
@@ -36,6 +38,7 @@ export const LoginPage = () => {
           error={error ? true : false}
         />
         <Input
+          id="password"
           type="password"
           name="password"
           autoComplete="current-password"
@@ -54,8 +57,8 @@ export const LoginPage = () => {
         </div>
 
         <div className={styles.footer}>
-          Нужно зарегистрироваться?
-          <Link to="/register">Зарегистрируйтесь здесь</Link>
+          <span>Нужно зарегистрироваться?</span>
+          <Link to="/register" className={styles.link}>Зарегистрируйтесь здесь</Link>
         </div>
       </form>
     </div>
