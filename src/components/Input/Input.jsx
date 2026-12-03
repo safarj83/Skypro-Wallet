@@ -1,6 +1,7 @@
 import styles from './Input.module.scss';
 
 export const Input = ({
+  id,
   type = 'text',
   placeholder,
   value,
@@ -11,6 +12,7 @@ export const Input = ({
   return (
     <div className={styles.inputWrapper}>
       <input
+        id={id}
         className={`${styles.input} ${error ? styles.error : ''}`}
         type={type}
         placeholder={placeholder}
