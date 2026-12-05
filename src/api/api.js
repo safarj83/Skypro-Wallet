@@ -10,6 +10,24 @@ export const api = axios.create({
   baseURL: API_URL,
 });
 
+let sessionExpiredHandler = null;
+
+export const registerSessionExpiredHandler = (handler) => {
+  sessionExpiredHandler = handler;
+
+  return () => {
+    if (sessionExpiredHandler === handler) {
+      sessionExpiredHandler = null;
+    }
+  };
+};
+
+export const notifySessionExpired = () => {
+  if (sessionExpiredHandler) {
+    sessionExpiredHandler();
+  }
+};
+
 export const getToken = () => localStorage.getItem('token');
 
 export const getAuthHeaders = () => {

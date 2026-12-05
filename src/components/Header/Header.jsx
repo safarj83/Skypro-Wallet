@@ -1,7 +1,33 @@
+import { useContext, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
+import { AuthContext } from '../../context/auth-context';
+import { LogoutModal } from '../LogoutModal/LogoutModal';
 import styles from './Header.module.scss';
 
+const SKIP_LOGOUT_CONFIRM_KEY = 'skipLogoutConfirm';
+
 export const Header = () => {
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const { logoutUser } = useContext(AuthContext);
+
+  const handleLogoutClick = () => {
+    if (localStorage.getItem(SKIP_LOGOUT_CONFIRM_KEY) === 'true') {
+      logoutUser();
+      return;
+    }
+
+    setIsLogoutModalOpen(true);
+  };
+
+  const handleLogoutConfirm = (dontAskAgain) => {
+    if (dontAskAgain) {
+      localStorage.setItem(SKIP_LOGOUT_CONFIRM_KEY, 'true');
+    }
+
+    setIsLogoutModalOpen(false);
+    logoutUser();
+  };
+
   return (
     <header className={styles.header}>
       <div className={styles.container}>
@@ -32,10 +58,22 @@ export const Header = () => {
           </NavLink>
         </nav>
 
-        <button className={styles.logoutBtn} data-text="Выйти" onClick={() => console.log('Выход')}>
+        <button
+          className={styles.logoutBtn}
+          data-text="Выйти"
+          onClick={handleLogoutClick}
+          aria-haspopup="dialog"
+        >
           Выйти
         </button>
       </div>
+
+      {isLogoutModalOpen && (
+        <LogoutModal
+          onConfirm={handleLogoutConfirm}
+          onCancel={() => setIsLogoutModalOpen(false)}
+        />
+      )}
     </header>
   );
 };

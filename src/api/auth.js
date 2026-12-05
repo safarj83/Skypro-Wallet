@@ -5,6 +5,13 @@ const postJson = (url, data) =>
     headers: { 'Content-Type': JSON_CONTENT_TYPE },
   });
 
+// Бэкенд кладёт токен внутрь user, а AuthProvider ждёт { token, user }.
+const normalizeAuthResponse = (data) => {
+  const user = data.user;
+
+  return { token: user.token, user };
+};
+
 export const register = async ({ name, email, password }) => {
   try {
     const response = await postJson('/user', {
@@ -13,7 +20,7 @@ export const register = async ({ name, email, password }) => {
       password,
     });
 
-    return response.data;
+    return normalizeAuthResponse(response.data);
   } catch (error) {
     throw new Error(
       getApiErrorMessage(
@@ -32,7 +39,7 @@ export const login = async ({ email, password }) => {
       password,
     });
 
-    return response.data;
+    return normalizeAuthResponse(response.data);
   } catch (error) {
     throw new Error(
       getApiErrorMessage(error, 'Неверный логин или пароль. Попробуйте ещё раз.'),

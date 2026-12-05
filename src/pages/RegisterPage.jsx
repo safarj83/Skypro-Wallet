@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { Input } from '../components/Input/Input';
 import { register } from '../api/auth';
-import { AuthContext } from '../context/AuthContext';
+import { AuthContext } from '../context/auth-context';
 import styles from './RegisterPage.module.scss';
 
 export const RegisterPage = () => {

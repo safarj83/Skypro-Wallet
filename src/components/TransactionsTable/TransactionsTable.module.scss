@@ -79,4 +79,40 @@
   &:hover {
     color: #ff4d4f;
   }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    &:hover {
+      color: #8c8c8c;
+    }
+  }
+}
+
+.errorMessage {
+  flex-shrink: 0;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #cf1322;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.stateMessage {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  color: #8c8c8c;
+  font-size: 14px;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }

@@ -3,6 +3,7 @@ import {
   getApiErrorMessage,
   getAuthHeaders,
   JSON_CONTENT_TYPE,
+  notifySessionExpired,
 } from './api';
 
 const authRequest = async ({ data, headers, ...config }) => {
@@ -22,6 +23,8 @@ const authRequest = async ({ data, headers, ...config }) => {
     return response.data;
   } catch (error) {
     if (error?.response?.status === 401) {
+      notifySessionExpired();
+
       const sessionError = new Error('session_expired', { cause: error });
       sessionError.code = 'session_expired';
       sessionError.status = 401;
