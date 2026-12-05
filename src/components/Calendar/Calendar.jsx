@@ -1,30 +1,51 @@
 import { useState } from 'react';
 import styles from './Calendar.module.scss';
 
-export const Calendar = () => {
-  const daysOfWeek = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
-  
-  const months = [
-    { name: 'Июль 2024', id: '07', days: Array.from({ length: 31 }, (_, i) => i + 1) },
-    { name: 'Август 2024', id: '08', days: Array.from({ length: 31 }, (_, i) => i + 1) },
-    { name: 'Сентябрь 2024', id: '09', days: Array.from({ length: 30 }, (_, i) => i + 1) },
-  ];
+const MONTH_NAMES = [
+  'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+  'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь',
+];
 
-  const [startDate, setStartDate] = useState('07-29');
-  const [endDate, setEndDate] = useState('08-04');
+const getMonths = () => {
+  const now = new Date();
+  const months = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const year = d.getFullYear();
+    const month = d.getMonth();
+    months.push({
+      name: `${MONTH_NAMES[month]} ${year}`,
+      id: `${year}-${String(month + 1).padStart(2, '0')}`,
+      days: new Date(year, month + 1, 0).getDate(),
+    });
+  }
+  return months;
+};
+
+export const Calendar = ({ onDateChange }) => {
+  const daysOfWeek = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+  const months = getMonths();
+
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
 
   const handleDayClick = (dateStr) => {
+    let newStart = startDate;
+    let newEnd = endDate;
+
     if (!startDate || (startDate && endDate)) {
-      setStartDate(dateStr);
-      setEndDate(null);
-    } else if (startDate && !endDate) {
-      if (dateStr < startDate) {
-        setStartDate(dateStr);
-        setEndDate(startDate);
-      } else {
-        setEndDate(dateStr);
-      }
+      newStart = dateStr;
+      newEnd = null;
+    } else if (dateStr < startDate) {
+      newStart = dateStr;
+      newEnd = startDate;
+    } else {
+      newEnd = dateStr;
     }
+
+    setStartDate(newStart);
+    setEndDate(newEnd);
+    onDateChange(newStart, newEnd);
   };
 
   const isInRange = (dateStr) => {
@@ -35,7 +56,7 @@ export const Calendar = () => {
   return (
     <div className={styles.calendarWrapper}>
       <h2 className={styles.title}>Период</h2>
-      
+
       <div className={styles.headerGrid}>
         {daysOfWeek.map((day) => (
           <div key={day} className={styles.dayName}>{day}</div>
@@ -44,13 +65,13 @@ export const Calendar = () => {
 
       <div className={styles.scrollArea}>
         {months.map((month) => (
-          <div key={month.name} className={styles.monthBlock}>
+          <div key={month.id} className={styles.monthBlock}>
             <div className={styles.monthTitle}>{month.name}</div>
             <div className={styles.grid}>
-              {month.days.map((day) => {
+              {Array.from({ length: month.days }, (_, i) => i + 1).map((day) => {
                 const dayString = day < 10 ? `0${day}` : `${day}`;
                 const fullDateStr = `${month.id}-${dayString}`;
-                
+
                 return (
                   <div
                     key={fullDateStr}

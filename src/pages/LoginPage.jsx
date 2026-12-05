@@ -1,25 +1,32 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { Input } from '../components/Input/Input';
+import { login } from '../api/auth';
+import { AuthContext } from '../context/auth-context';
 import styles from './LoginPage.module.scss';
 
 export const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const navigate = useNavigate();
+  const { loginUser } = useContext(AuthContext);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
+    setError('');
+
     if (!email || !password || !email.includes('@')) {
-      setError('Упс! Введенные вами данные некорректны. Введите данные корректно и повторите попытку.');
+      setError('Введите корректный email и пароль.');
       return;
     }
 
-    setError('');
-    navigate('/expenses');
+    try {
+      const data = await login({ email, password });
+      loginUser(data);
+    } catch (err) {
+      setError(err.message || 'Неверный логин или пароль. Попробуйте еще раз.');
+    }
   };
 
   return (
@@ -35,7 +42,7 @@ export const LoginPage = () => {
           placeholder="Эл. почта *"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          error={error ? true : false}
+          error={!!error}
         />
         <Input
           id="password"
@@ -45,13 +52,13 @@ export const LoginPage = () => {
           placeholder="Пароль *"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          error={error ? true : false}
+          error={!!error}
         />
 
         {error && <div className={styles.generalError}>{error}</div>}
 
         <div className={styles.buttonWrapper}>
-          <Button type="submit" disabled={!email || !password || !!error}>
+          <Button type="submit" disabled={!email || !password}>
             Войти
           </Button>
         </div>
