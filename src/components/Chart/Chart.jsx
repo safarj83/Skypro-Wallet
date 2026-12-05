@@ -1,31 +1,63 @@
 import styles from './Chart.module.scss';
+import { CATEGORIES } from '../../constants/categories';
 
-export const Chart = () => {
-  const bars = [
-    { height: '80%', color: '#C09CFF', label: 'Еда', value: '3 590 ₽' },
-    { height: '40%', color: '#FFB84D', label: 'Транспорт', value: '1 835 ₽' },
-    { height: '10%', color: '#9B8EFF', label: 'Жилье', value: '0 ₽' },
-    { height: '25%', color: '#8FD3FF', label: 'Развлечения', value: '1 250 ₽' },
-    { height: '15%', color: '#A4E58F', label: 'Образование', value: '600 ₽' },
-    { height: '60%', color: '#FFA7A7', label: 'Другое', value: '2 306 ₽' },
-  ];
+export const Chart = ({ transactions = [], startDate, endDate }) => {
+  const categoryColors = {
+    food: '#C09CFF',
+    transport: '#FFB84D',
+    housing: '#9B8EFF',
+    joy: '#8FD3FF',
+    education: '#A4E58F',
+    others: '#FFA7A7',
+  };
+
+  const amountsByCategory = CATEGORIES.map((cat) => {
+    const total = transactions
+      .filter((t) => t.category === cat.value)
+      .reduce((sum, t) => sum + Number(t.sum || 0), 0);
+      
+    return {
+      label: cat.label,
+      value: total,
+      color: categoryColors[cat.value] || '#ccc',
+    };
+  });
+
+  const totalSum = amountsByCategory.reduce((sum, item) => sum + item.value, 0);
+  const maxAmount = Math.max(...amountsByCategory.map((item) => item.value), 1);
+
+  const formatDateStr = (dateStr) => {
+    if (!dateStr) return '';
+    const [year, month, day] = dateStr.split('-');
+    return `${day}.${month}.${year}`;
+  };
 
   return (
     <div className={styles.chartWrapper}>
-      <div className={styles.totalSum}>9 581 ₽</div>
-      <div className={styles.subTitle}>Расходы за 10 июля 2024</div>
-      
+      <div className={styles.totalSum}>{totalSum.toLocaleString('ru-RU')} ₽</div>
+      <div className={styles.subTitle}>
+        {startDate && endDate
+          ? `Расходы за период ${formatDateStr(startDate)} — ${formatDateStr(endDate)}`
+          : 'Выберите период на календаре'}
+      </div>
+
       <div className={styles.chartArea}>
-        {bars.map((bar, index) => (
-          <div key={index} className={styles.barColumn}>
-            <span className={styles.barValue}>{bar.value}</span>
-            <div 
-              className={styles.bar} 
-              style={{ height: bar.height, backgroundColor: bar.color }}
-            ></div>
-            <span className={styles.barLabel}>{bar.label}</span>
-          </div>
-        ))}
+        {amountsByCategory.map((bar) => {
+          const heightPercent = totalSum === 0 ? 0 : Math.round((bar.value / maxAmount) * 100);
+
+          return (
+            <div key={bar.label} className={styles.barColumn}>
+              <span className={styles.barValue}>
+                {bar.value > 0 ? `${bar.value.toLocaleString('ru-RU')} ₽` : '0 ₽'}
+              </span>
+              <div
+                className={styles.bar}
+                style={{ height: `${heightPercent}%`, backgroundColor: bar.color }}
+              ></div>
+              <span className={styles.barLabel}>{bar.label}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
