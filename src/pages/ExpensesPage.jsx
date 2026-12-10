@@ -52,7 +52,7 @@ export const ExpensesPage = () => {
   };
 
   const handleDelete = async (id) => {
-    if (isDeleting) {
+    if (!id || isDeleting) {
       return;
     }
 

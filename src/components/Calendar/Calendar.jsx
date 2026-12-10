@@ -22,6 +22,8 @@ const getMonths = () => {
       name: `${MONTH_NAMES[month]} ${year}`,
       id: `${year}-${pad(month + 1)}`,
       days: new Date(year, month + 1, 0).getDate(),
+      // getDay() считает воскресенье нулём, а неделя начинается с понедельника.
+      firstWeekday: (date.getDay() + 6) % 7,
     };
   });
 };
@@ -71,20 +73,31 @@ export const Calendar = ({ onDateChange }) => {
           <div key={month.id} className={styles.monthBlock}>
             <div className={styles.monthTitle}>{month.name}</div>
             <div className={styles.grid}>
+              {Array.from({ length: month.firstWeekday }, (_, index) => (
+                <span
+                  key={`${month.id}-empty-${index}`}
+                  className={styles.emptyDay}
+                  aria-hidden="true"
+                />
+              ))}
+
               {Array.from({ length: month.days }, (_, index) => {
                 const day = index + 1;
                 const fullDate = `${month.id}-${pad(day)}`;
+                const inRange = isInRange(fullDate);
 
                 return (
-                  <div
+                  <button
                     key={fullDate}
+                    type="button"
                     className={`${styles.day} ${
-                      isInRange(fullDate) ? styles.inRange : ''
+                      inRange ? styles.inRange : ''
                     }`}
                     onClick={() => handleDayClick(fullDate)}
+                    aria-label={`${day} ${month.name}`}
                   >
                     {day}
-                  </div>
+                  </button>
                 );
               })}
             </div>

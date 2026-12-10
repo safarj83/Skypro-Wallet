@@ -6,8 +6,24 @@ const API_URL = 'https://wedev-api.sky.pro/api';
 // с application/json он отвечает 400 «уберите его», поэтому шлём text/plain.
 export const JSON_CONTENT_TYPE = 'text/plain;charset=UTF-8';
 
+export const getToken = () => localStorage.getItem('token');
+
 export const api = axios.create({
   baseURL: API_URL,
+});
+
+api.interceptors.request.use((config) => {
+  if (config.skipAuth) {
+    return config;
+  }
+
+  const token = getToken();
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
 });
 
 let sessionExpiredHandler = null;
@@ -26,14 +42,6 @@ export const notifySessionExpired = () => {
   if (sessionExpiredHandler) {
     sessionExpiredHandler();
   }
-};
-
-export const getToken = () => localStorage.getItem('token');
-
-export const getAuthHeaders = () => {
-  const token = getToken();
-
-  return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
 export const getApiErrorMessage = (error, fallback) => {
