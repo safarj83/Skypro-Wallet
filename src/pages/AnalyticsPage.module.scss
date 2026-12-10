@@ -32,6 +32,18 @@
   flex-direction: column;
 }
 
+.errorCard {
+  background-color: #FFF5F5;
+  color: #D63333;
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  box-sizing: border-box;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.02);
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;

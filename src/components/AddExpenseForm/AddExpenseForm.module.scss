@@ -59,3 +59,66 @@
     border-color: #7b61ff;
   }
 }
+
+.categoriesError .catBtn:not(.active) {
+  background: #fff1f0;
+  border-color: #ff4d4f;
+  color: #cf1322;
+
+  &:hover {
+    border-color: #ff4d4f;
+    color: #cf1322;
+  }
+}
+
+.input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+  color: #000000;
+
+  &:focus {
+    border-color: #7b61ff;
+  }
+}
+
+.inputValid {
+  background-color: #f0edff;
+  border-color: #7b61ff;
+
+  &:focus {
+    border-color: #7b61ff;
+  }
+}
+
+.inputError {
+  background-color: #fff1f0;
+  border-color: #ff4d4f;
+
+  &:focus {
+    border-color: #ff4d4f;
+  }
+}
+
+.fieldError {
+  color: #ff4d4f;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.apiError {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: #cf1322;
+  font-size: 13px;
+  line-height: 1.4;
+}

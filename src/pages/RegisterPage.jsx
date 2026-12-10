@@ -1,19 +1,32 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { Input } from '../components/Input/Input';
+import { register } from '../api/auth';
+import { AuthContext } from '../context/auth-context';
 import styles from './RegisterPage.module.scss';
 
 export const RegisterPage = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const { loginUser } = useContext(AuthContext);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (name && email && password) {
-      navigate('/expenses');
+    setError('');
+
+    if (!name || !email || !password || !email.includes('@')) {
+      setError('Заполните все поля. Email должен содержать @.');
+      return;
+    }
+
+    try {
+      const data = await register({ name, email, password });
+      loginUser(data);
+    } catch (err) {
+      setError(err.message || 'Ошибка регистрации. Возможно, email уже используется или пароль слишком короткий.');
     }
   };
 
@@ -26,10 +39,10 @@ export const RegisterPage = () => {
           id="name"
           type="text"
           name="name"
-          autoComplete="name"
           placeholder="Имя"
           value={name}
           onChange={(e) => setName(e.target.value)}
+          error={!!error}
         />
         <Input
           id="email"
@@ -39,6 +52,7 @@ export const RegisterPage = () => {
           placeholder="Эл. почта *"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          error={!!error}
         />
         <Input
           id="password"
@@ -48,7 +62,10 @@ export const RegisterPage = () => {
           placeholder="Пароль *"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          error={!!error}
         />
+
+        {error && <div className={styles.generalError}>{error}</div>}
 
         <div className={styles.buttonWrapper}>
           <Button type="submit" disabled={!name || !email || !password}>
