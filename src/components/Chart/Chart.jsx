@@ -1,63 +1,47 @@
-import styles from './Chart.module.scss';
 import { CATEGORIES } from '../../constants/categories';
+import { formatAmount, formatDate } from '../../utils/transactions';
+import styles from './Chart.module.scss';
+
+const getCategoryTotal = (transactions, category) =>
+  transactions
+    .filter((transaction) => transaction.category === category)
+    .reduce((total, transaction) => total + (Number(transaction.sum) || 0), 0);
 
 export const Chart = ({ transactions = [], startDate, endDate }) => {
-  const categoryColors = {
-    food: '#C09CFF',
-    transport: '#FFB84D',
-    housing: '#9B8EFF',
-    joy: '#8FD3FF',
-    education: '#A4E58F',
-    others: '#FFA7A7',
-  };
+  const categories = CATEGORIES.map((category) => ({
+    label: category.label,
+    value: getCategoryTotal(transactions, category.value),
+    color: category.color,
+  }));
 
-  const amountsByCategory = CATEGORIES.map((cat) => {
-    const total = transactions
-      .filter((t) => t.category === cat.value)
-      .reduce((sum, t) => sum + Number(t.sum || 0), 0);
-      
-    return {
-      label: cat.label,
-      value: total,
-      color: categoryColors[cat.value] || '#ccc',
-    };
-  });
-
-  const totalSum = amountsByCategory.reduce((sum, item) => sum + item.value, 0);
-  const maxAmount = Math.max(...amountsByCategory.map((item) => item.value), 1);
-
-  const formatDateStr = (dateStr) => {
-    if (!dateStr) return '';
-    const [year, month, day] = dateStr.split('-');
-    return `${day}.${month}.${year}`;
-  };
+  const total = categories.reduce((sum, category) => sum + category.value, 0);
+  const max = Math.max(...categories.map((category) => category.value), 1);
+  const periodLabel =
+    startDate && endDate
+      ? `Расходы за период ${formatDate(startDate)} — ${formatDate(endDate)}`
+      : 'Выберите период на календаре';
 
   return (
     <div className={styles.chartWrapper}>
-      <div className={styles.totalSum}>{totalSum.toLocaleString('ru-RU')} ₽</div>
-      <div className={styles.subTitle}>
-        {startDate && endDate
-          ? `Расходы за период ${formatDateStr(startDate)} — ${formatDateStr(endDate)}`
-          : 'Выберите период на календаре'}
-      </div>
+      <div className={styles.totalSum}>{formatAmount(total)}</div>
+      <div className={styles.subTitle}>{periodLabel}</div>
 
       <div className={styles.chartArea}>
-        {amountsByCategory.map((bar) => {
-          const heightPercent = totalSum === 0 ? 0 : Math.round((bar.value / maxAmount) * 100);
-
-          return (
-            <div key={bar.label} className={styles.barColumn}>
-              <span className={styles.barValue}>
-                {bar.value > 0 ? `${bar.value.toLocaleString('ru-RU')} ₽` : '0 ₽'}
-              </span>
-              <div
-                className={styles.bar}
-                style={{ height: `${heightPercent}%`, backgroundColor: bar.color }}
-              ></div>
-              <span className={styles.barLabel}>{bar.label}</span>
-            </div>
-          );
-        })}
+        {categories.map((category) => (
+          <div key={category.label} className={styles.barColumn}>
+            <span className={styles.barValue}>
+              {formatAmount(category.value)}
+            </span>
+            <div
+              className={styles.bar}
+              style={{
+                height: `${Math.round((category.value / max) * 100)}%`,
+                backgroundColor: category.color,
+              }}
+            />
+            <span className={styles.barLabel}>{category.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

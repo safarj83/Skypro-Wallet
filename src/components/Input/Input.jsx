@@ -18,10 +18,11 @@ export const Input = ({
         placeholder={placeholder}
         value={value}
         onChange={onChange}
-        onInput={onChange}
         {...rest}
       />
-      {typeof error === 'string' && <span className={styles.errorText}>{error}</span>}
+      {typeof error === 'string' && (
+        <span className={styles.errorText}>{error}</span>
+      )}
     </div>
   );
 };

@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from '../components/Header/Header';
 import { Calendar } from '../components/Calendar/Calendar';
 import { Chart } from '../components/Chart/Chart';
 import { getTransactionsByPeriod } from '../api/transactions';
-import { toApiDate } from '../utils/transactions';
+import { extractTransactions, toApiDate } from '../utils/transactions';
 import styles from './AnalyticsPage.module.scss';
 
 export const AnalyticsPage = () => {
@@ -13,33 +13,37 @@ export const AnalyticsPage = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (!startDate || !endDate) return;
+    if (!startDate || !endDate) {
+      return;
+    }
 
     let cancelled = false;
 
-    const fetchData = async () => {
+    const loadTransactions = async () => {
       setError('');
+
       try {
         const data = await getTransactionsByPeriod({
           start: toApiDate(startDate),
           end: toApiDate(endDate),
         });
 
-
-        const list = Array.isArray(data) ? data : data.transactions || [];
-
         if (!cancelled) {
-          setTransactions(list);
+          setTransactions(extractTransactions(data));
         }
       } catch (err) {
-        if (!cancelled && err.code !== 'session_expired') {
-          setTransactions([]);
-          setError(err.message || 'Не удалось загрузить данные за выбранный период');
+        if (cancelled || err.code === 'session_expired') {
+          return;
         }
+
+        setTransactions([]);
+        setError(
+          err.message || 'Не удалось загрузить данные за выбранный период'
+        );
       }
     };
 
-    fetchData();
+    loadTransactions();
 
     return () => {
       cancelled = true;
