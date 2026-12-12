@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from '../Button/Button';
 import { Input } from '../Input/Input';
+import { Button } from '../Button/Button';
 import { CategoryIcon } from '../CategoryIcon/CategoryIcon';
 import { CATEGORIES } from '../../constants/categories';
 import { toApiDate } from '../../utils/transactions';
@@ -14,7 +14,7 @@ const INITIAL_VALUES = {
   sum: '',
 };
 
-export const AddExpenseForm = ({ onAdd }) => {
+export const AddExpenseForm = ({ onAdd, hideTitle = false }) => {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [touched, setTouched] = useState({});
   const [showAllErrors, setShowAllErrors] = useState(false);
@@ -87,7 +87,7 @@ export const AddExpenseForm = ({ onAdd }) => {
 
   return (
     <form className={styles.formWrapper} onSubmit={handleSubmit} noValidate>
-      <h2 className={styles.title}>Новый расход</h2>
+      {!hideTitle && <h2 className={styles.title}>Новый расход</h2>}
 
       <div className={styles.fieldGroup}>
         <label htmlFor="description" className={styles.label}>
@@ -123,7 +123,9 @@ export const AddExpenseForm = ({ onAdd }) => {
               onClick={() => handleCategorySelect(category.value)}
               aria-pressed={values.category === category.value}
             >
-              <CategoryIcon category={category.value} />
+              <span className={styles.iconWrapper}>
+                <CategoryIcon category={category.value} />
+              </span>
               {category.label}
             </button>
           ))}

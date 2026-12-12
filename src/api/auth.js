@@ -3,6 +3,7 @@ import { api, getApiErrorMessage, JSON_CONTENT_TYPE } from './api';
 const postJson = (url, data) =>
   api.post(url, JSON.stringify(data), {
     headers: { 'Content-Type': JSON_CONTENT_TYPE },
+    skipAuth: true,
   });
 
 // Бэкенд кладёт токен внутрь user, а AuthProvider ждёт { token, user }.

@@ -64,3 +64,54 @@
   bottom: -30px;
   white-space: nowrap;
 }
+
+.mobileLabel {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .chartWrapper {
+    padding: 16px;
+  }
+
+  .totalSum {
+    font-size: 24px;
+  }
+
+  .subTitle {
+    font-size: 12px;
+    margin-bottom: 24px;
+  }
+
+  .chartArea {
+    gap: 8px;
+    margin-bottom: 32px;
+    min-height: 250px;
+  }
+
+  .barColumn {
+    max-width: 50px;
+  }
+
+  .barValue {
+    font-size: 10px;
+  }
+
+  .bar {
+    max-width: 40px;
+    border-radius: 6px;
+  }
+
+  .barLabel {
+    font-size: 11px;
+    bottom: -24px;
+  }
+
+  .desktopLabel {
+    display: none;
+  }
+
+  .mobileLabel {
+    display: inline;
+  }
+}

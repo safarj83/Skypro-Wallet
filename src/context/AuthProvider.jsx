@@ -1,9 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { registerSessionExpiredHandler } from '../api/api';
 import { AuthContext } from './auth-context';
@@ -55,15 +50,7 @@ export const AuthProvider = ({ children }) => {
     navigate('/login', { replace: true });
   }, [clearSession, navigate]);
 
-  const handleSessionExpired = useCallback(() => {
-    clearSession();
-    navigate('/login', { replace: true });
-  }, [clearSession, navigate]);
-
-  useEffect(
-    () => registerSessionExpiredHandler(handleSessionExpired),
-    [handleSessionExpired]
-  );
+  useEffect(() => registerSessionExpiredHandler(logoutUser), [logoutUser]);
 
   const value = useMemo(
     () => ({
@@ -72,9 +59,8 @@ export const AuthProvider = ({ children }) => {
       isAuthenticated: Boolean(token),
       loginUser,
       logoutUser,
-      handleSessionExpired,
     }),
-    [user, token, loginUser, logoutUser, handleSessionExpired]
+    [user, token, loginUser, logoutUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

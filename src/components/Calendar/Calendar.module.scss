@@ -81,10 +81,16 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto;
+  padding: 0;
+  border: none;
   border-radius: 50%;
+  font-family: inherit;
   font-size: 16px;
+  line-height: 1;
   color: #000000;
   background-color: #f5f5f5;
+  -webkit-appearance: none;
+  appearance: none;
   cursor: pointer;
   transition: all 0.2s;
   user-select: none;
@@ -95,8 +101,19 @@
     color: #7b61ff;
   }
 
+  &:focus-visible {
+    outline: 2px solid #7b61ff;
+    outline-offset: 2px;
+  }
+
   &.inRange {
     background-color: #F0EDFF;
     color: #7b61ff;
   }
+}
+
+.emptyDay {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto;
 }

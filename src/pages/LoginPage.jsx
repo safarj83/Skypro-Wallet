@@ -2,6 +2,7 @@ import { useState, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button/Button';
 import { Input } from '../components/Input/Input';
+import { Header } from '../components/Header/Header';
 import { login } from '../api/auth';
 import { AuthContext } from '../context/auth-context';
 import styles from './LoginPage.module.scss';
@@ -31,43 +32,46 @@ export const LoginPage = () => {
 
   return (
     <div className={styles.pageWrapper}>
-      <form className={styles.card} onSubmit={handleSubmit}>
-        <h1 className={styles.title}>Вход</h1>
+      <Header />
+      <div className={styles.formWrapper}>
+        <form className={styles.card} onSubmit={handleSubmit}>
+          <h1 className={styles.title}>Вход</h1>
 
-        <Input
-          id="email"
-          type="email"
-          name="email"
-          autoComplete="email"
-          placeholder="Эл. почта *"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={!!error}
-        />
-        <Input
-          id="password"
-          type="password"
-          name="password"
-          autoComplete="current-password"
-          placeholder="Пароль *"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={!!error}
-        />
+          <Input
+            id="email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="Эл. почта *"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={!!error}
+          />
+          <Input
+            id="password"
+            type="password"
+            name="password"
+            autoComplete="current-password"
+            placeholder="Пароль *"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={!!error}
+          />
 
-        {error && <div className={styles.generalError}>{error}</div>}
+          {error && <div className={styles.generalError}>{error}</div>}
 
-        <div className={styles.buttonWrapper}>
-          <Button type="submit" disabled={!email || !password}>
-            Войти
-          </Button>
-        </div>
+          <div className={styles.buttonWrapper}>
+            <Button type="submit" disabled={!email || !password}>
+              Войти
+            </Button>
+          </div>
 
-        <div className={styles.footer}>
-          <span>Нужно зарегистрироваться?</span>
-          <Link to="/register" className={styles.link}>Зарегистрируйтесь здесь</Link>
-        </div>
-      </form>
+          <div className={styles.footer}>
+            <span>Нужно зарегистрироваться?</span>
+            <Link to="/register" className={styles.link}>Регистрируйтесь здесь</Link>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

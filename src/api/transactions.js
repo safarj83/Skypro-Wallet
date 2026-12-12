@@ -1,7 +1,6 @@
 import {
   api,
   getApiErrorMessage,
-  getAuthHeaders,
   JSON_CONTENT_TYPE,
   notifySessionExpired,
 } from './api';
@@ -15,7 +14,6 @@ const authRequest = async ({ data, headers, ...config }) => {
       data: hasBody ? JSON.stringify(data) : undefined,
       headers: {
         ...(hasBody ? { 'Content-Type': JSON_CONTENT_TYPE } : {}),
-        ...getAuthHeaders(),
         ...headers,
       },
     });
