@@ -7,6 +7,15 @@ const getCategoryTotal = (transactions, category) =>
     .filter((transaction) => transaction.category === category)
     .reduce((total, transaction) => total + (Number(transaction.sum) || 0), 0);
 
+const shortenLabel = (label) => {
+  const shortLabels = {
+    'Транспорт': 'Трансп...',
+    'Развлечения': 'Развлеч...',
+    'Образование': 'Образо...',
+  };
+  return shortLabels[label] || label;
+};
+
 export const Chart = ({ transactions = [], startDate, endDate }) => {
   const categories = CATEGORIES.map((category) => ({
     label: category.label,
@@ -39,7 +48,10 @@ export const Chart = ({ transactions = [], startDate, endDate }) => {
                 backgroundColor: category.color,
               }}
             />
-            <span className={styles.barLabel}>{category.label}</span>
+            <span className={styles.barLabel}>
+              <span className={styles.desktopLabel}>{category.label}</span>
+              <span className={styles.mobileLabel}>{shortenLabel(category.label)}</span>
+            </span>
           </div>
         ))}
       </div>

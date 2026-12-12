@@ -6,7 +6,6 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  max-height: 650px;
   box-sizing: border-box;
 }
 
@@ -15,20 +14,20 @@
   font-weight: 700;
   margin-bottom: 20px;
   flex-shrink: 0;
+  color: #000000;
 }
 
 .tableScrollArea {
   overflow-y: auto;
-  overflow-x: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   flex-grow: 1;
   margin-right: -16px;
   padding-right: 16px;
 
   &::-webkit-scrollbar {
     width: 4px;
-  }
-  &::-webkit-scrollbar-track {
-    background: transparent;
+    height: 4px;
   }
   &::-webkit-scrollbar-thumb {
     background-color: #e5e5e5;
@@ -59,10 +58,33 @@
   border-bottom: 1px solid #f0f0f0;
   font-size: 15px;
   color: #000000;
+  transition: background-color 0.2s ease;
+}
+
+.amountCol {
+  text-align: right;
 }
 
 .grayText {
   color: #8c8c8c;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.categoryIconWrapper {
+  display: inline-flex;
+}
+
+.selectedRow .td {
+  background-color: #F0EDFF;
+}
+
+.mobileDeleteWrapper {
+  display: none;
 }
 
 .deleteBtn {
@@ -74,31 +96,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s;
 
   &:hover {
     color: #ff4d4f;
   }
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-
-    &:hover {
-      color: #8c8c8c;
-    }
-  }
 }
 
 .errorMessage {
-  flex-shrink: 0;
   margin-bottom: 16px;
   padding: 10px 12px;
   border-radius: 8px;
   background: #fff1f0;
   color: #cf1322;
   font-size: 13px;
-  line-height: 1.4;
 }
 
 .stateMessage {
@@ -108,11 +118,66 @@
   justify-content: center;
   min-height: 120px;
   color: #8c8c8c;
-  font-size: 14px;
 }
 
-.category {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+@media (max-width: 950px) {
+  .tableWrapper {
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+    max-height: none;
+  }
+
+  .title {
+    display: none;
+  }
+
+  .categoryIconWrapper,
+  .deleteCol {
+    display: none;
+  }
+
+  .th {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+
+  .td {
+    padding: 16px 8px;
+    font-size: 14px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .tableScrollArea {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .selectedRow .td {
+    background-color: #F0EDFF;
+  }
+
+  .mobileDeleteWrapper {
+    display: block;
+    padding: 16px 8px;
+  }
+
+  .mobileDeleteBtn {
+    width: 100%;
+    padding: 14px;
+    background-color: #7b61ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
+  }
+
+  .mobileDeleteBtn:hover {
+    background-color: #6a50e6;
+  }
 }

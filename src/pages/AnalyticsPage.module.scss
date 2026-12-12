@@ -41,12 +41,54 @@
   font-size: 14px;
   font-weight: 500;
   box-sizing: border-box;
-  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.mobileChartBtn {
+  display: none;
 }
 
 @media (max-width: 900px) {
+  .page {
+    background-color: #ffffff;
+  }
+
+  .mainContent {
+    padding: 24px 16px;
+  }
+
+  .title {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+
   .layout {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .calendarSection {
+    display: none;
+  }
+
+  .mobileChartBtn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 16px;
+    background-color: #7b61ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s;
+  }
+
+  .mobileChartBtn:hover {
+    background-color: #6a50e6;
   }
 }

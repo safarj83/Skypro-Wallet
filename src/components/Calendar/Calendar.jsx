@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState, useMemo } from 'react';
 import styles from './Calendar.module.scss';
 
 const MONTH_NAMES = [
@@ -12,26 +12,23 @@ const pad = (value) => String(value).padStart(2, '0');
 
 const getMonths = () => {
   const now = new Date();
-
   return Array.from({ length: 12 }, (_, index) => {
     const date = new Date(now.getFullYear(), now.getMonth() - (11 - index), 1);
     const year = date.getFullYear();
     const month = date.getMonth();
-
     return {
       name: `${MONTH_NAMES[month]} ${year}`,
       id: `${year}-${pad(month + 1)}`,
       days: new Date(year, month + 1, 0).getDate(),
-      // getDay() считает воскресенье нулём, а неделя начинается с понедельника.
       firstWeekday: (date.getDay() + 6) % 7,
     };
   });
 };
 
-export const Calendar = ({ onDateChange }) => {
+export const Calendar = ({ onDateChange, initialStartDate, initialEndDate }) => {
   const months = useMemo(() => getMonths(), []);
-  const [startDate, setStartDate] = useState(null);
-  const [endDate, setEndDate] = useState(null);
+  const [startDate, setStartDate] = useState(initialStartDate || null);
+  const [endDate, setEndDate] = useState(initialEndDate || null);
 
   const handleDayClick = (date) => {
     let nextStart;
@@ -58,8 +55,6 @@ export const Calendar = ({ onDateChange }) => {
 
   return (
     <div className={styles.calendarWrapper}>
-      <h2 className={styles.title}>Период</h2>
-
       <div className={styles.headerGrid}>
         {DAYS_OF_WEEK.map((day) => (
           <div key={day} className={styles.dayName}>
@@ -90,9 +85,7 @@ export const Calendar = ({ onDateChange }) => {
                   <button
                     key={fullDate}
                     type="button"
-                    className={`${styles.day} ${
-                      inRange ? styles.inRange : ''
-                    }`}
+                    className={`${styles.day} ${inRange ? styles.inRange : ''}`}
                     onClick={() => handleDayClick(fullDate)}
                     aria-label={`${day} ${month.name}`}
                   >

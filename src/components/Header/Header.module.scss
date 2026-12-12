@@ -5,6 +5,8 @@
   display: flex;
   justify-content: center;
   font-family: 'Montserrat', sans-serif;
+  position: relative;
+  z-index: 100;
 }
 
 .container {
@@ -45,31 +47,18 @@
   padding: 20px 0;
   transition: color 0.2s ease, font-weight 0.2s ease;
   position: relative;
+}
 
-  &::before {
-    content: attr(data-text);
-    font-weight: 600;
-    visibility: hidden;
-    height: 0;
-    display: block;
-    overflow: hidden;
-    user-select: none;
-    pointer-events: none;
-  }
+.navLink:hover, .navLink.active {
+  color: #7334EA;
+  font-weight: 600;
+}
 
-  &:hover {
-    color: #7334EA;
-    font-weight: 600;
-  }
-
-  &.active {
-    color: #7334EA;
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: #7334EA;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-  }
+.navLink.active {
+  text-decoration: underline;
+  text-decoration-color: #7334EA;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .logoutBtn {
@@ -81,23 +70,108 @@
   cursor: pointer;
   font-family: inherit;
   padding: 20px 0;
-  position: relative;
   transition: color 0.2s ease, font-weight 0.2s ease;
   flex-shrink: 0;
+}
 
-  &::before {
-    content: attr(data-text);
-    font-weight: 600;
-    visibility: hidden;
-    height: 0;
-    display: block;
-    overflow: hidden;
-    user-select: none;
-    pointer-events: none;
+.logoutBtn:hover {
+  color: #7334EA;
+  font-weight: 600;
+}
+
+.mobileNav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header {
+    background-color: #f5f5f5;
+    border-bottom: none;
   }
 
-  &:hover {
-    color: #7334EA;
+  .container {
+    padding: 0 16px;
+    height: 64px;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .logoutBtn {
+    padding: 16px 0;
+    font-size: 14px;
+  }
+
+  .mobileNav {
+    display: block;
+    position: relative;
+    margin-left: auto;
+    margin-right: 16px;
+  }
+
+  .mobileNavBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 8px 0;
+  }
+
+  .mobileNavText {
+    font-size: 14px;
     font-weight: 600;
+    color: #7334EA;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .mobileNavArrow {
+    font-size: 10px;
+    color: #000000;
+  }
+
+  .mobileDropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: max-content;
+    min-width: 138px;
+    background: #ffffff;
+    border-radius: 6px;
+    border: 0.5px solid #999999;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+    margin-top: 8px;
+    z-index: 100;
+  }
+
+  .mobileLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    text-decoration: none;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 24px;
+    background-color: #F4F5F6;
+    transition: background-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .mobileLinkActive {
+    background-color: #F1EBFD;
+    color: #7b61ff;
   }
 }

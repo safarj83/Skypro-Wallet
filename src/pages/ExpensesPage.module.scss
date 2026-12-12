@@ -11,11 +11,22 @@
   box-sizing: border-box;
 }
 
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
 .title {
   font-size: 32px;
   font-weight: 700;
   color: #000000;
-  margin-bottom: 30px;
+  margin: 0;
+}
+
+.mobileTopAddBtn {
+  display: none;
 }
 
 .layout {
@@ -33,7 +44,43 @@
 }
 
 @media (max-width: 950px) {
+  .page {
+    background-color: #ffffff;
+  }
+
+  .mainContent {
+    padding: 24px 16px;
+  }
+
+  .pageHeader {
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .mobileTopAddBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: #000000;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+  }
+
   .layout {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .formSection {
+    display: none; 
   }
 }
